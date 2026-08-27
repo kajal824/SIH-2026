@@ -1,0 +1,13 @@
+@import './page-shared.css';
+
+.dashboard-page__body {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+@media (max-width: 1080px) {
+  .dashboard-page__body {
+    flex-direction: column;
+  }
+}

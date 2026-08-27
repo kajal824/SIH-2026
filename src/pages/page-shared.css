@@ -1,0 +1,17 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page__body {
+  flex: 1;
+  padding: 20px 28px 28px;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .page__body {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,33 @@
+.alert-feed {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.alert-feed__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.alert-feed__count {
+  font-size: 11px;
+  color: var(--accent-crimson);
+}
+
+.alert-feed__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+@media (max-width: 1080px) {
+  .alert-feed {
+    width: 100%;
+  }
+}

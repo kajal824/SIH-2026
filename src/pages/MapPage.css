@@ -1,0 +1,65 @@
+@import './page-shared.css';
+
+.map-page__body {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+  align-items: start;
+}
+
+.map-page__sectors {
+  padding: 16px;
+}
+
+.map-page__sectors-head {
+  margin-bottom: 12px;
+}
+
+.map-page__sector-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-page__sector {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.map-page__sector-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.map-page__sector-name {
+  font-size: 13px;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.map-page__sector-cams {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.map-page__sector-cam {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 2px 6px;
+}
+
+@media (max-width: 900px) {
+  .map-page__body {
+    grid-template-columns: 1fr;
+  }
+}

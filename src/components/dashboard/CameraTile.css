@@ -1,0 +1,131 @@
+.camera-tile {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.camera-tile--critical {
+  border-color: var(--accent-crimson-dim);
+}
+.camera-tile--warn {
+  border-color: var(--accent-amber-dim);
+}
+
+.camera-tile__feed {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(126, 160, 82, 0.05) 0px,
+      rgba(126, 160, 82, 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 30% 20%, #1c2418 0%, #0e120c 70%);
+  overflow: hidden;
+}
+
+.camera-tile__feed.is-night {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(126, 160, 82, 0.08) 0px,
+      rgba(126, 160, 82, 0.08) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 50% 50%, #10190e 0%, #060906 75%);
+}
+
+.camera-tile__feed.is-offline {
+  background: repeating-linear-gradient(
+    135deg,
+    #14140f 0px,
+    #14140f 8px,
+    #0c0c09 8px,
+    #0c0c09 16px
+  );
+}
+
+.camera-tile__bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgba(230, 234, 226, 0.28);
+}
+.camera-tile__bracket--tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.camera-tile__bracket--tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+.camera-tile__bracket--bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+.camera-tile__bracket--br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+.camera-tile__rec {
+  position: absolute;
+  top: 9px;
+  left: 28px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.camera-tile__modes {
+  position: absolute;
+  bottom: 9px;
+  left: 28px;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 56px);
+}
+
+.camera-tile__mode {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  padding: 2px 5px;
+  background: rgba(10, 13, 10, 0.7);
+  border: 1px solid var(--line-strong);
+  color: var(--accent-moss);
+  border-radius: 2px;
+}
+
+.camera-tile__offline {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.camera-tile__meta {
+  padding: 10px 12px 12px;
+}
+
+.camera-tile__meta-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+
+.camera-tile__id {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.camera-tile__label {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.camera-tile__post {
+  margin: 0;
+}

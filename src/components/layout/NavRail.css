@@ -1,0 +1,79 @@
+.nav-rail {
+  width: 72px;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.nav-rail__mark {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--accent-moss-dim);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--accent-moss);
+  margin-bottom: 28px;
+}
+
+.nav-rail__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.nav-rail__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 56px;
+  padding: 9px 0 7px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-rail__item:hover {
+  color: var(--text-secondary);
+  background: var(--bg-panel-hover);
+}
+
+.nav-rail__item.is-active {
+  color: var(--accent-moss);
+  background: var(--bg-panel-raised);
+  border-color: var(--line-strong);
+}
+
+.nav-rail__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.nav-rail__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-rail__foot {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--text-muted);
+  opacity: 0.6;
+}

@@ -1,0 +1,180 @@
+.tactical-map {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tactical-map__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tactical-map__stage {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  background: radial-gradient(circle at 22% 30%, #121a10 0%, #080a07 78%);
+  overflow: hidden;
+}
+
+.tactical-map__contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.contour {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 0.35;
+  opacity: 0.55;
+}
+
+.border-line {
+  fill: none;
+  stroke: var(--accent-amber);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.6 1.4;
+  opacity: 0.55;
+}
+
+.tactical-map__sweep-wrap {
+  position: absolute;
+  left: 22%;
+  top: 30%;
+  width: 0;
+  height: 0;
+}
+
+.tactical-map__sweep {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  left: -280px;
+  top: -280px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(126, 160, 82, 0.24) 0deg,
+    rgba(126, 160, 82, 0) 46deg,
+    rgba(126, 160, 82, 0) 360deg
+  );
+  animation: sweep-rotate 6s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes sweep-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tactical-map__ring {
+  position: absolute;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  opacity: 0.45;
+  transform: translate(-50%, -50%);
+}
+.tactical-map__ring--1 { width: 140px; height: 140px; left: 0; top: 0; }
+.tactical-map__ring--2 { width: 300px; height: 300px; left: 0; top: 0; }
+.tactical-map__ring--3 { width: 480px; height: 480px; left: 0; top: 0; }
+
+.tactical-map__blip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tactical-map__blip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bg-void);
+  position: relative;
+  z-index: 2;
+}
+
+.tactical-map__blip--nominal .tactical-map__blip-dot { background: var(--accent-moss); }
+.tactical-map__blip--warn .tactical-map__blip-dot { background: var(--accent-amber); }
+.tactical-map__blip--critical .tactical-map__blip-dot { background: var(--accent-crimson); }
+.tactical-map__blip--offline .tactical-map__blip-dot { background: var(--text-muted); }
+
+.tactical-map__blip-pulse {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-crimson);
+  animation: blip-pulse 1.6s ease-out infinite;
+}
+
+@keyframes blip-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+
+.tactical-map__tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-panel-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 6px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  z-index: 5;
+}
+
+.tactical-map__blip:hover .tactical-map__tooltip,
+.tactical-map__blip:focus-visible .tactical-map__tooltip {
+  opacity: 1;
+}
+
+.tactical-map__tooltip-id {
+  font-size: 11px;
+  color: var(--accent-moss);
+}
+
+.tactical-map__tooltip-label {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.tactical-map__legend {
+  display: flex;
+  gap: 18px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.tactical-map__legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactical-map__sweep {
+    animation: none;
+  }
+  .tactical-map__blip-pulse {
+    animation: none;
+    display: none;
+  }
+}

@@ -1,0 +1,18 @@
+.camera-grid-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.camera-grid-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
